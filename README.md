@@ -7,7 +7,7 @@ New to machine learning? Start with the `ml_intro` repository (types of ML, trai
 ## Setup
 
 ```bash
-python -m pip install numpy pandas scikit-learn scipy matplotlib
+python -m pip install numpy pandas "scikit-learn>=1.10" scipy matplotlib
 ```
 
 Run a script from the repository root, for example:
@@ -18,12 +18,14 @@ python 03-logistic-regression/logistic_regression.py
 
 ## Learning path
 
+Each folder has the program and numbered notes. Start with `1.Objective.md`, then read the others in order: what the method is, and what the code does.
+
 ### Linear models
 
-- `01-linear-regression/houseprice.py` — a first regression model on a tiny house-price table (see `doc.md`).
+- `01-linear-regression/houseprice.py` — a first regression model on a tiny house-price table.
 - `01-linear-regression/linear_regression_explained.py` — reading coefficients, one-hot encoded categories, R², residual checks.
 - `02-regularization-ridge-lasso/ridge_lasso.py` — Ridge and Lasso, choosing `alpha`, Lasso for feature selection.
-- `03-logistic-regression/logistic_regression.py` — sigmoid, probabilities, odds ratios, decision boundary, multiclass, `C`.
+- `03-logistic-regression/logistic_regression.py` — sigmoid, probabilities, odds ratios, decision boundary, multiclass, `alpha`.
 
 ### Distance- and rule-based models
 
@@ -51,7 +53,7 @@ python 03-logistic-regression/logistic_regression.py
 |---|---|
 | Need an explainable model | Linear / logistic regression, a shallow decision tree |
 | Tabular data, best accuracy | Gradient boosting, random forest |
-| Many features, few rows | Regularized linear models (Ridge, Lasso, logistic with small `C`) |
+| Many features, few rows | Regularized linear models (Ridge, Lasso, logistic with large `alpha`) |
 | Text classification | Naive Bayes or TF-IDF + logistic regression as a baseline |
 | Small dataset with complex boundary | SVM with RBF kernel, KNN |
 

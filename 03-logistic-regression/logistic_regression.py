@@ -55,7 +55,8 @@ multi.fit(Xi_train, yi_train)
 print(f"\nIris (3 classes) test accuracy: {multi.score(Xi_test, yi_test):.3f}")
 print("Class probabilities for one flower:", multi.predict_proba(Xi_test[:1]).round(3))
 
-# Regularization strength: C (smaller C = stronger penalty, simpler model)
-for C in [0.01, 1, 100]:
-    m = make_pipeline(StandardScaler(), LogisticRegression(C=C, max_iter=1000)).fit(Xi_train, yi_train)
-    print(f"C={C:<5} test accuracy {m.score(Xi_test, yi_test):.3f}")
+# Regularization strength: alpha (larger alpha = stronger penalty, simpler model)
+# Before scikit-learn 1.10 this setting was called C, where C = 1 / alpha.
+for alpha in [100, 1, 0.01]:
+    m = make_pipeline(StandardScaler(), LogisticRegression(alpha=alpha, max_iter=1000)).fit(Xi_train, yi_train)
+    print(f"alpha={alpha:<5} test accuracy {m.score(Xi_test, yi_test):.3f}")

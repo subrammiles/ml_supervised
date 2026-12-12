@@ -62,14 +62,14 @@ search.fit(X_train, y_train)
 print(f"\nRandom search: {time.perf_counter() - start:.1f}s, best CV f1 {search.best_score_:.3f}")
 print("Best settings:", {k: round(float(v), 4) for k, v in search.best_params_.items()})
 
-# Tune the logistic regression too (its main knob is C)
+# Tune the logistic regression too (its main knob is alpha)
 lr_search = RandomizedSearchCV(
     make_pipeline(StandardScaler(), LogisticRegression(max_iter=5000)),
-    {"logisticregression__C": loguniform(1e-3, 1e2)},
+    {"logisticregression__alpha": loguniform(1e-2, 1e3)},
     n_iter=20, cv=folds, scoring="f1", random_state=0,
 ).fit(X_train, y_train)
 print(f"Tuned logistic regression: best CV f1 {lr_search.best_score_:.3f}, "
-      f"C={lr_search.best_params_['logisticregression__C']:.3f}")
+      f"alpha={lr_search.best_params_['logisticregression__alpha']:.3f}")
 
 # Final check ONCE on the test set
 for name, s in [("Gradient boosting", search), ("Logistic regression", lr_search)]:

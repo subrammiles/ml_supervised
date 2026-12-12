@@ -59,4 +59,4 @@ print(f"Largest of the rest:   {np.sort(np.abs(np.delete(coefs, largest)))[-1]:.
 # For stricter selection, use a larger alpha (fewer features, slightly worse fit).
 
 # Related: ElasticNet mixes L1 and L2. For classification, LogisticRegression
-# uses the same idea through its C parameter (C = 1 / alpha: smaller C, stronger penalty).
+# has an alpha too (called C = 1 / alpha before scikit-learn 1.10).
