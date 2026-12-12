@@ -24,12 +24,12 @@ print(f"Random forest: {forest_scores.mean():.3f} +/- {forest_scores.std():.3f}"
 # More trees: better up to a point, then it levels off (it does not overfit with more trees)
 print("\nn_estimators | CV accuracy")
 for n in [1, 5, 25, 100, 300]:
-    rf = RandomForestClassifier(n_estimators=n, random_state=0, n_jobs=-1)
+    rf = RandomForestClassifier(n_estimators=n, random_state=0)
     print(f"{n:<12} | {cross_val_score(rf, X, y, cv=10).mean():.3f}")
 
 # Out-of-bag (OOB) score: each tree is tested on the rows it did not see.
 # A free validation estimate without a separate split.
-forest = RandomForestClassifier(n_estimators=300, oob_score=True, random_state=0, n_jobs=-1)
+forest = RandomForestClassifier(n_estimators=300, oob_score=True, random_state=0)
 forest.fit(X_train, y_train)
 print(f"\nOOB score: {forest.oob_score_:.3f}, test score: {forest.score(X_test, y_test):.3f}")
 
@@ -41,7 +41,7 @@ for i in impurity_top:
 
 # Permutation importance: how much the test score drops when a feature is shuffled.
 # More reliable, especially when features are correlated or have many values.
-perm = permutation_importance(forest, X_test, y_test, n_repeats=10, random_state=0, n_jobs=-1)
+perm = permutation_importance(forest, X_test, y_test, n_repeats=10, random_state=0)
 perm_top = np.argsort(perm.importances_mean)[::-1][:5]
 print("Top 5 features (permutation importance):")
 for i in perm_top:

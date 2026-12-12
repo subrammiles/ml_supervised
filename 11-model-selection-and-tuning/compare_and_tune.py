@@ -31,7 +31,7 @@ candidates = {
     "KNN": make_pipeline(StandardScaler(), KNeighborsClassifier()),
     "Naive Bayes": GaussianNB(),
     "Decision tree": DecisionTreeClassifier(random_state=0),
-    "Random forest": RandomForestClassifier(random_state=0, n_jobs=-1),
+    "Random forest": RandomForestClassifier(random_state=0),
     "Gradient boosting": HistGradientBoostingClassifier(random_state=0),
     "SVM (RBF)": make_pipeline(StandardScaler(), SVC()),
 }

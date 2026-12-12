@@ -51,7 +51,7 @@ print(f"\nHistGradientBoosting: test accuracy {gb.score(Xc_test, yc_test):.3f}, 
 # Random forest cannot take NaN in older versions, so fill values for a fair comparison
 filled_train = np.nan_to_num(Xc_train)
 filled_test = np.nan_to_num(Xc_test)
-rf = RandomForestClassifier(n_estimators=300, random_state=0, n_jobs=-1).fit(filled_train, yc_train)
+rf = RandomForestClassifier(n_estimators=300, random_state=0).fit(filled_train, yc_train)
 print(f"Random forest:        test accuracy {rf.score(filled_test, yc_test):.3f}")
 
 # 3) Learning rate vs number of trees: smaller steps need more trees
